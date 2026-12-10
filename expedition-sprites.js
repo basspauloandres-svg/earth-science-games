@@ -6,6 +6,7 @@ const genesisRecords=['hot-dense-universe','stars-galaxies','solar-system'].map(
 const originsRecords=Object.fromEntries(['crust','mantle','outer-core','inner-core','geological-clock','hadean','archean'].map(name=>{const im=new Image();im.src='assets/expedition/'+name+'.png?v=EQ018';return[name,im]}));
 const originsImage=o=>originsRecords[o.kind==='layer'?['crust','mantle','outer-core','inner-core'][o.data]:o.kind==='clock'?'geological-clock':o.kind==='eon'?['hadean','archean'][o.data]:''];
 const aquariaRecords=Object.fromEntries(['hydrogen','oxygen','carbon','molecular-reactor'].map(name=>{const im=new Image();im.src='assets/expedition/'+name+'.svg?v=EQ022';return[name,im]}));const aquariaImage=o=>aquariaRecords[o.kind==='atom'?({H:'hydrogen',O:'oxygen',C:'carbon'})[o.data]:o.kind==='reactor'?'molecular-reactor':''];
+const pangaeaRecords=Object.fromEntries(['pangaea-mapper','pangaea-fossil','pangaea-strata','pangaea-glacial'].map(name=>{const im=new Image();im.src='assets/expedition/'+name+'.svg?v=EQ028';return[name,im]}));const pangaeaImage=o=>pangaeaRecords[o.kind==='map'?'pangaea-mapper':o.kind==='fossil'?'pangaea-fossil':o.kind==='evidence'?['pangaea-strata','pangaea-glacial'][o.data]:''];
 const recordReady=im=>Boolean(im&&im.complete&&im.naturalWidth>0);
 const photoBeacon=new Image();photoBeacon.src='assets/expedition/v5/beacon.png';
 const photoShip=new Image();photoShip.src='assets/expedition/v5/ship-master.png';
@@ -18,7 +19,7 @@ function sprite(g,n,x,y,w,h){if(!ready(n))return false;g.drawImage(images[n],x-w
 function pulse(x,y,kind,frame){effect={x,y,kind,start:frame}}
 const beaconReady=()=>photoBeacon.complete&&photoBeacon.naturalWidth>0;
 const genesisAssets=()=>[ready('record'),ready('relay'),beaconReady()];
-function object(g,o,frame,color){const n=kinds[o.kind]||'record';const beacon=o.kind==='dock'&&beaconReady();const record=o.kind==='record'?genesisRecords[o.data]:(originsImage(o)||aquariaImage(o));const cosmic=recordReady(record);if(!beacon&&!cosmic&&!ready(n))return false;let bob=0;
+function object(g,o,frame,color){const n=kinds[o.kind]||'record';const beacon=o.kind==='dock'&&beaconReady();const record=o.kind==='record'?genesisRecords[o.data]:(originsImage(o)||aquariaImage(o)||pangaeaImage(o));const cosmic=recordReady(record);if(!beacon&&!cosmic&&!ready(n))return false;let bob=0;
 g.save();g.globalAlpha=o.active?1:.48;
 g.beginPath();g.ellipse(o.x,o.y+19,25,6,0,0,Math.PI*2);g.fillStyle='#0008';g.fill();
 if(o.active){g.beginPath();g.ellipse(o.x,o.y+17,22+Math.sin(frame*.08)*3,8,0,0,Math.PI*2);g.strokeStyle=color;g.globalAlpha=.45;g.stroke();g.globalAlpha=1;}
