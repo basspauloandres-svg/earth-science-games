@@ -5,9 +5,9 @@ Status: mapping of practice opportunities, not evidence of student mastery or ex
 | Guide activity | Assessment exercise(s) | Additional practice / limitation |
 |---|---|---|
 | 1–3 Universe | 1,2,16 | Genesis scanner and chronology |
-| 4–6 Earth structure | 3,17 | Terra Origins; draw on paper |
-| 7 Geological time | 4,18 | Terra Origins scanner |
-| 8–10 Hadean/Archean | 5,19 | Terra Origins timeline; approximate event dates |
+| 4–6 Earth structure | 3,17 | Inferno; draw on paper |
+| 7 Geological time | 4,18 | Inferno scanner |
+| 8–10 Hadean/Archean | 5,19 | Inferno timeline; approximate event dates |
 | 11 Water (p.6) | 6,20,21 | Aquaria; molecular and particle diagrams on paper |
 | 11–12 Continents (p.7) | 7,23 | Pangaea scanner |
 | 13 Continents and plates map | 23,25 | Class map required for exact 16-plate classification |
@@ -28,6 +28,6 @@ Status: mapping of practice opportunities, not evidence of student mastery or ex
 | 35–36 True/false and multiple choice | 13–15,37,39,44,46 | Scanner and open reasoning |
 | 37 Hardness | 47 | Crystal Vault scratch tests |
 
-Additional listed topics: origin of Earth (Terra Origins scanner), atoms of life (22), Richter base 10 (35), earthquake effects/safety (36), types of rocks (46), types of minerals (44). Guide skips activity 30 and repeats 11 and 23. No official answer key supplied. Exact map of 16 plates not supplied. Several activities are combined or adapted rather than reproduced verbatim.
+Additional listed topics: origin of Earth (Inferno scanner), atoms of life (22), Richter base 10 (35), earthquake effects/safety (36), types of rocks (46), types of minerals (44). Guide skips activity 30 and repeats 11 and 23. No official answer key supplied. Exact map of 16 plates not supplied. Several activities are combined or adapted rather than reproduced verbatim.
 
 The visual notebook includes a public-domain USGS plate map and a printable reference. Plate groupings differ; classroom requirements for exactly 16 labels still use the class model.
