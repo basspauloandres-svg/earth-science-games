@@ -3,9 +3,9 @@ const names=['ship','scanner','telescope','thermal','reactor','map','fossil','pl
 const images=Object.fromEntries(names.map(n=>{const im=new Image();im.src='assets/expedition/'+n+'.svg';return[n,im]}));
 const kinds={record:'record',dock:'relay',layer:'thermal',clock:'record',eon:'record',atom:'atom',reactor:'reactor',map:'map',fossil:'scanner',evidence:'fossil',plate:'plate',relay:'relay',sensor:'sensor',focus:'seismograph',epicenter:'seismograph',noise:'mineral',waveRelay:'relay',sample:'mineral',scratch:'scratch',scale:'scale',cylinder:'cylinder',final:'crystal'};
 const photoShip=new Image();photoShip.src='assets/expedition/ship.webp';
-const backgrounds=['genesis','inferno','aquaria','pangaea','terra-rift','seismic-zone','crystal-vault','final-relay'];
+const backgrounds=[null,null,null,'pangaea',null,'seismic-zone','crystal-vault','final-relay'];
 let sceneToken=0;
-function background(i){const token=++sceneToken,el=document.getElementById('back');el.style.backgroundImage='';el.style.opacity='.35';const im=new Image();im.onload=()=>{if(token!==sceneToken)return;el.style.backgroundImage='url("'+im.src+'")';el.style.backgroundSize='cover';el.style.backgroundPosition='center';el.style.opacity='1';el.innerHTML=''};im.onerror=()=>{if(token!==sceneToken)return;el.style.backgroundImage='';el.style.opacity='.35'};if(backgrounds[i])im.src='assets/expedition/backgrounds/'+backgrounds[i]+(i===7?'.png':'.webp')}
+function background(i){const token=++sceneToken,el=document.getElementById('back');el.style.backgroundImage='';el.style.opacity='1';const im=new Image();im.onload=()=>{if(token!==sceneToken)return;el.style.backgroundImage='url("'+im.src+'")';el.style.backgroundSize='cover';el.style.backgroundPosition='center';el.style.opacity='1';el.innerHTML=''};im.onerror=()=>{if(token!==sceneToken)return;el.style.backgroundImage='';el.style.opacity='1'};if(backgrounds[i])im.src='assets/expedition/backgrounds/'+backgrounds[i]+(i===7?'.png':'.webp')}
 let effect=null;
 const ready=n=>images[n]?.complete&&images[n].naturalWidth>0;
 function sprite(g,n,x,y,w,h){if(!ready(n))return false;g.drawImage(images[n],x-w/2,y-h/2,w,h);return true}
