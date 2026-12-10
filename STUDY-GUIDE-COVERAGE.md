@@ -29,3 +29,5 @@ Status: mapping of practice opportunities, not evidence of student mastery or ex
 | 37 Hardness | 47 | Crystal Vault scratch tests |
 
 Additional listed topics: origin of Earth (Inferno scanner), atoms of life (22), Richter base 10 (35), earthquake effects/safety (36), types of rocks (46), types of minerals (44). Guide skips activity 30 and repeats 11 and 23. No official answer key supplied. Exact map of 16 plates not supplied. Several activities are combined or adapted rather than reproduced verbatim.
+
+The visual notebook includes a public-domain USGS plate map and a printable reference. Plate groupings differ; classroom requirements for exactly 16 labels still use the class model.
