@@ -7,13 +7,14 @@ const vm=require('node:vm');
 const nodes=new Map(), storage={};
 function node(){return {children:[],style:{},textContent:'',value:'',set innerHTML(v){this.html=v;this.children=[]},get innerHTML(){return this.html||''},append(x){this.children.push(x)},addEventListener(){},getContext(){return {}}}}
 const document={getElementById(id){if(!nodes.has(id))nodes.set(id,node());return nodes.get(id)},createElement:node,querySelectorAll(){return []}};
+const bankWindow={};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'..','quest-bank.js'),'utf8'),{window:bankWindow});
 const source=fs.readFileSync(path.join(__dirname,'..','expedition-engine.js'),'utf8');
 const end='enter(S.world);tick();})();';
 assert.ok(source.includes(end),'Update regression adapter for changed engine entry point');
-const adapted=source.replace(end,`enter(S.world);return {enter,changeTemp,moveLand,movePlate,tune,transmit,wave,observeWave,scratch,state:()=>({S,stage,won,objects,final}),visit:(kind,data)=>{let o=objects.find(o=>o.active&&o.kind===kind&&(data===undefined||o.data===data));if(!o)throw Error('Missing '+kind+' '+data);p={x:o.x,y:o.y};interact(o)}};})();`);
-const api=vm.runInNewContext(adapted,{document,window:{addEventListener(){}},localStorage:{getItem:k=>storage[k],setItem:(k,v)=>storage[k]=v},Audio:function(){},requestAnimationFrame(){}});
+const adapted=source.replace(end,`enter(S.world);return {enter,changeTemp,moveLand,movePlate,tune,transmit,wave,observeWave,scratch,state:()=>({S,stage,won,objects,final,knowledgePending,knowledgeIndex,knowledgeQueue}),visit:(kind,data)=>{let o=objects.find(o=>o.active&&o.kind===kind&&(data===undefined||o.data===data));if(!o)throw Error('Missing '+kind+' '+data);p={x:o.x,y:o.y};interact(o)}};})();`);
+const api=vm.runInNewContext(adapted,{document,window:{addEventListener(){},questBank:bankWindow.questBank},localStorage:{getItem:k=>storage[k],setItem:(k,v)=>storage[k]=v},Audio:function(){},requestAnimationFrame(){}});
 const visit=api.visit;
-function mission(i,fn){api.enter(i);fn();assert.ok(api.state().won,'Mission '+i+' incomplete');assert.equal(api.state().S.credits,200*(i+1));console.log('PASS mission '+i)}
+function unlock(){let st=api.state();assert.ok(st.knowledgePending,'Scientific check required');assert.equal(st.won,false);const credits=st.S.credits;while(api.state().knowledgePending){st=api.state();let panel=nodes.get('knowledgePanel'),choices=panel.children[2].children,q=st.knowledgeQueue[st.knowledgeIndex];let wrong=choices.find(b=>b.textContent!==q[1]);wrong.onclick();assert.equal(api.state().knowledgeIndex,st.knowledgeIndex);assert.equal(api.state().S.credits,credits);choices.find(b=>b.textContent===q[1]).onclick();panel.children[4].onclick()}}function mission(i,fn){api.enter(i);fn();unlock();assert.ok(api.state().won,'Mission '+i+' incomplete');assert.equal(api.state().S.credits,200*(i+1));console.log('PASS mission '+i)}
 api.enter(6);assert.equal(api.state().S.world,0,'Locked world must remain inaccessible');
 mission(0,()=>{visit('record',2);assert.equal(api.state().stage,0);[0,1,2].forEach(n=>visit('record',n));visit('dock')});
 mission(1,()=>{[0,1,2,3].forEach(n=>visit('layer',n));visit('clock');visit('eon',0);visit('eon',1)});
@@ -24,7 +25,7 @@ mission(5,()=>{[0,1,2].forEach(n=>visit('sensor',n));visit('focus');visit('epice
 mission(6,()=>{visit('sample');visit('scratch');api.scratch(6);api.scratch(7);for(let density of [3,2,4]){visit('scale');visit('cylinder');let panel=nodes.get('measurementPanel');assert.equal(panel.hidden,false);assert.ok(panel.innerHTML.includes(({3:150,2:200,4:80})[density]+' g'));assert.ok(panel.innerHTML.includes(({3:150,2:200,4:120})[density]+' mL'));let a=nodes.get('tools').children;a[0].value='999';a[1].onclick();assert.equal(api.state().stage,3);a[0].value=String(density)+',0';a[1].onclick();assert.equal(panel.hidden,true)}});
 mission(7,()=>{for(let j=0;j<7;j++)visit('final',j)});
 assert.equal(api.state().S.completed.length,7);assert.equal(api.state().S.victory,true);
-api.enter(0);[0,1,2].forEach(n=>visit('record',n));visit('dock');assert.equal(api.state().S.credits,1600,'Repeat mission must not award credits');
-api.enter(7);for(let j=0;j<7;j++)visit('final',j);assert.equal(api.state().S.credits,1600,'Repeat final must not award credits');
+api.enter(0);[0,1,2].forEach(n=>visit('record',n));visit('dock');unlock();assert.equal(api.state().S.credits,1600,'Repeat mission must not award credits');
+api.enter(7);for(let j=0;j<7;j++)visit('final',j);unlock();assert.equal(api.state().S.credits,1600,'Repeat final must not award credits');
 assert.equal(JSON.parse(Object.values(storage)[0]).victory,true);
 console.log('PASS progression, victory persistence and no duplicate rewards');
