@@ -21,7 +21,7 @@ mission(2,()=>{visit('atom','C');visit('atom','H');visit('atom','H');visit('atom
 mission(3,()=>{visit('map');for(let i=0;i<16;i++)api.moveLand(-10);visit('map');visit('fossil');visit('evidence',0);visit('evidence',1)});
 mission(4,()=>{visit('plate');[-1,1,2].forEach(api.movePlate);visit('relay')});
 mission(5,()=>{[0,1,2].forEach(n=>visit('sensor',n));visit('focus');visit('epicenter');api.transmit();assert.equal(api.state().stage,2);for(let i=0;i<3;i++)api.tune(1);api.transmit();for(let i=0;i<5;i++)api.tune(1);api.transmit();for(let t of ['P','S'])for(let m of ['solid','liquid']){api.wave(t,m);api.observeWave()}visit('waveRelay')});
-mission(6,()=>{visit('sample');visit('scratch');api.scratch(6);api.scratch(7);for(let density of [3,2,4]){visit('scale');visit('cylinder');let a=nodes.get('tools').children;a[0].value='999';a[1].onclick();assert.equal(api.state().stage,3);a[0].value=String(density);a[1].onclick()}});
+mission(6,()=>{visit('sample');visit('scratch');api.scratch(6);api.scratch(7);for(let density of [3,2,4]){visit('scale');visit('cylinder');let panel=nodes.get('measurementPanel');assert.equal(panel.hidden,false);assert.ok(panel.innerHTML.includes(({3:150,2:200,4:80})[density]+' g'));assert.ok(panel.innerHTML.includes(({3:150,2:200,4:120})[density]+' mL'));let a=nodes.get('tools').children;a[0].value='999';a[1].onclick();assert.equal(api.state().stage,3);a[0].value=String(density)+',0';a[1].onclick();assert.equal(panel.hidden,true)}});
 mission(7,()=>{for(let j=0;j<7;j++)visit('final',j)});
 assert.equal(api.state().S.completed.length,7);assert.equal(api.state().S.victory,true);
 api.enter(0);[0,1,2].forEach(n=>visit('record',n));visit('dock');assert.equal(api.state().S.credits,1600,'Repeat mission must not award credits');
