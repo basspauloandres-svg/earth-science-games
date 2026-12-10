@@ -2,6 +2,7 @@
 const names=['ship','scanner','telescope','thermal','reactor','map','fossil','plate','sensor','seismograph','mineral','scratch','scale','cylinder','relay','record','atom','crystal','energy'];
 const images=Object.fromEntries(names.map(n=>{const im=new Image();im.src='assets/expedition/'+n+'.svg?v=4.7.6';return[n,im]}));
 const kinds={record:'record',dock:'relay',layer:'thermal',clock:'record',eon:'record',atom:'atom',reactor:'reactor',map:'map',fossil:'scanner',evidence:'fossil',plate:'plate',relay:'relay',sensor:'sensor',focus:'seismograph',epicenter:'seismograph',noise:'mineral',waveRelay:'relay',sample:'mineral',scratch:'scratch',scale:'scale',cylinder:'cylinder',final:'crystal'};
+const photoBeacon=new Image();photoBeacon.src='assets/expedition/v5/beacon.png';
 const photoShip=new Image();photoShip.src='assets/expedition/v5/ship-master.png';
 const backgrounds=['genesis-master.png','genesis.svg?v=4.7.6','aquaria.svg','pangaea.webp','terra-rift.svg','seismic-zone.webp','crystal-vault.webp','final-relay.png','inferno.svg?v=4.7.3','archean.svg?v=4.7.4'];
 let sceneToken=0;const atmospheres=['#28618b','#b75a2c','#176e99','#397b6c','#8c6742','#526a8b','#6655a0','#16777a'];
@@ -10,11 +11,11 @@ let effect=null;let previous=null,heading=0;
 const ready=n=>images[n]?.complete&&images[n].naturalWidth>0;
 function sprite(g,n,x,y,w,h){if(!ready(n))return false;g.drawImage(images[n],x-w/2,y-h/2,w,h);return true}
 function pulse(x,y,kind,frame){effect={x,y,kind,start:frame}}
-function object(g,o,frame,color){const n=kinds[o.kind]||'record';if(!ready(n))return false;let bob=0;
+function object(g,o,frame,color){const n=kinds[o.kind]||'record';const beacon=o.kind==='dock'&&photoBeacon.complete&&photoBeacon.naturalWidth>0;if(!beacon&&!ready(n))return false;let bob=0;
 g.save();g.globalAlpha=o.active?1:.48;
 g.beginPath();g.ellipse(o.x,o.y+19,25,6,0,0,Math.PI*2);g.fillStyle='#0008';g.fill();
 if(o.active){g.beginPath();g.ellipse(o.x,o.y+17,22+Math.sin(frame*.08)*3,8,0,0,Math.PI*2);g.strokeStyle=color;g.globalAlpha=.45;g.stroke();g.globalAlpha=1;}
-if(o.active){const halo=g.createRadialGradient(o.x,o.y,3,o.x,o.y,35);halo.addColorStop(0,color+'35');halo.addColorStop(1,color+'00');g.fillStyle=halo;g.fillRect(o.x-35,o.y-35,70,70);g.strokeStyle=color;g.lineWidth=1.3;for(const [sx,sy] of [[-1,-1],[1,-1],[-1,1],[1,1]]){g.beginPath();g.moveTo(o.x+sx*21,o.y+sy*30);g.lineTo(o.x+sx*30,o.y+sy*30);g.lineTo(o.x+sx*30,o.y+sy*21);g.stroke()}}sprite(g,n,o.x,o.y-3+bob,68,52);
+if(o.active){const halo=g.createRadialGradient(o.x,o.y,3,o.x,o.y,35);halo.addColorStop(0,color+'35');halo.addColorStop(1,color+'00');g.fillStyle=halo;g.fillRect(o.x-35,o.y-35,70,70);g.strokeStyle=color;g.lineWidth=1.3;for(const [sx,sy] of [[-1,-1],[1,-1],[-1,1],[1,1]]){g.beginPath();g.moveTo(o.x+sx*21,o.y+sy*30);g.lineTo(o.x+sx*30,o.y+sy*30);g.lineTo(o.x+sx*30,o.y+sy*21);g.stroke()}}if(beacon){const w=88,h=w*photoBeacon.naturalHeight/photoBeacon.naturalWidth;g.drawImage(photoBeacon,o.x-w/2,o.y-3-h/2,w,h)}else sprite(g,n,o.x,o.y-3+bob,68,52);
 if(o.kind==='atom'){g.fillStyle='#fff';g.font='bold 11px system-ui';g.textAlign='center';g.fillText(o.data,o.x,o.y+1)}
 if(!o.active){g.globalAlpha=1;g.fillStyle='#83efab';g.beginPath();g.arc(o.x+24,o.y-22,5,0,Math.PI*2);g.fill()}
 g.restore();return true}
