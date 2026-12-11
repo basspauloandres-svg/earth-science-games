@@ -1,0 +1,54 @@
+{
+  "width": 1354,
+  "height": 1161,
+  "pieces": [
+    {
+      "file": "pangaea-northwest.webp",
+      "x": 0,
+      "y": 0,
+      "separated_offset": [
+        -92,
+        -75
+      ]
+    },
+    {
+      "file": "pangaea-northeast.webp",
+      "x": 0,
+      "y": 0,
+      "separated_offset": [
+        82,
+        -90
+      ]
+    },
+    {
+      "file": "pangaea-central.webp",
+      "x": 0,
+      "y": 0,
+      "separated_offset": [
+        100,
+        12
+      ]
+    },
+    {
+      "file": "pangaea-southwest.webp",
+      "x": 0,
+      "y": 0,
+      "separated_offset": [
+        -100,
+        42
+      ]
+    },
+    {
+      "file": "pangaea-southern.webp",
+      "x": 0,
+      "y": 0,
+      "separated_offset": [
+        40,
+        100
+      ]
+    }
+  ],
+  "method": "fixed raster alpha partition; narrow channel inpainting",
+  "added_pixels": 39236,
+  "overlap_pixels": 0
+}
